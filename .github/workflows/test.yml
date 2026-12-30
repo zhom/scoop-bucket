@@ -24,7 +24,7 @@ jobs:
         run: |
           Invoke-Expression "& {$(Invoke-RestMethod https://get.scoop.sh)} -RunAsAdmin"
           "$env:USERPROFILE\scoop\shims" >> $env:GITHUB_PATH
-      - run: scoop install ./bucket/banderole.json
+      - run: scoop install "$PWD\bucket\banderole.json"
       - name: Bundle and run an app
         run: |
           mkdir app | Out-Null
